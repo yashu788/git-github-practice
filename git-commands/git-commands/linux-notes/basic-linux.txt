@@ -1,0 +1,14 @@
+BASIC LINUX COMMANDS
+
+1. pwd - Present working directory
+2. ls - List files
+3. cd - Change directory
+4. mkdir - Create directory
+5. touch - Create file
+6. cat - Display file content
+7. cp - Copy files
+8. mv - Move or rename files
+9. rm - Remove files
+10. df -h - Check disk usage
+11. free -h - Check memory usage
+12. top - Monitor processes

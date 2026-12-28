@@ -1,0 +1,9 @@
+GIT BRANCHING COMMANDS
+
+1. git branch - List branches
+2. git branch feature - Create branch
+3. git checkout feature - Switch branch
+4. git switch feature - Switch branch
+5. git switch -c feature - Create and switch branch
+6. git merge feature - Merge branch
+7. git branch -d feature - Delete branch

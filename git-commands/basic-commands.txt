@@ -1,0 +1,10 @@
+GIT BASIC COMMANDS
+
+1. git init - Initialize repository
+2. git status - Check repository status
+3. git add . - Stage files
+4. git commit -m "message" - Commit changes
+5. git log - View commit history
+6. git push - Push changes to GitHub
+7. git pull - Pull latest changes
+8. git clone - Clone remote repository
