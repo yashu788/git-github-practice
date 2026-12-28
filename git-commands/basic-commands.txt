@@ -8,3 +8,4 @@ GIT BASIC COMMANDS
 6. git push - Push changes to GitHub
 7. git pull - Pull latest changes
 8. git clone - Clone remote repository
+9. git diff - Shows differences between file changes
