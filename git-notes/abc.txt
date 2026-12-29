@@ -1,119 +1,651 @@
-GIT AND GITHUB
+GIT AND GITHUB - COMPLETE NOTES
+================================
 
-Distributed version control system
-So many peoples working on one file means it is different versions, we can undo whenever we want. In this technology multiple peoples can work on the same file and save whenever they want.
-Linux torwalds introduced the git
-Git – technology which runs locally
-To store git results, source code and repository in cloud we use git – 
-Github, gitlab, bitbucket and azure devops will run using git only 
-git config --global user.name "yashvanth"  -- used to add the user name
-git config --global user.email "email"
+1. Introduction
+--------------
+Git is a distributed version control system created by Linus Torvalds.
+It tracks changes to files and allows developers to view history, create
+versions, undo mistakes, and collaborate in parallel.
 
+Git runs locally on a computer. GitHub is a cloud hosting platform for Git
+repositories. GitHub also provides issues, pull requests, reviews, actions,
+branch protection, projects, and access controls.
 
-working folder git add staging area git commit commits
-creating one folder in Desktop – mkdir mytools
-then initialize for tracking purpose with the command git init 
-if we do ls –la one .git folder created
-now it is git repository
-create one file now touch calculator.py
-git status – calculator.py in red color 
-calculator.py
-git add . – now the file moved to staging area
-git status – calculator.py in green color 
-calculator.py
-git commit –m “calculator added” – committing the file 
-git log – to see what happened
-modify the old file add one more file then old file in modified state and new file in untracked phase in red color
-add now git add . both came to staged area
-if we don’t want them in staging area then do 
-git restore –staged 
-now they came back to untracked and modified red stage 
-git diff used to check the difference between any 2 stages
-Branching and Merging
-To create new branch 
-Git branch new1 whatever the main branch having the files everything moved to new1 now
-To go for the branch we need to type git checkout new1
-Git checkout –b new2 creating the branch and move to branch 2 
-Now new1 having one more file than master and new2 also now we need to merge master to new1 and new2 for that first we need to go for master branch then
-Git merge new1 
-Git switch –c new3  -- command to create new branch and switch to new branch
-Scenario to understand the merge conflict 
-Developer 1 and developer 2 having same files and developer 1 and developer 2 changing the same files and adding to staging area and committing the files at same time, during merging the both folder conflict will occur due to same file updated in 2 sides and git confuse to pick which content I need to save like that so that time we need to remove the extra spaces and save the file. Where we saved the file there the new updated file will save.
+GitHub, GitLab, Bitbucket, and Azure DevOps use Git repositories, but each
+platform provides different collaboration and automation features.
 
-Git is the technology and by using that technology github, bitbucket gitlab was created with additional features.
-Git hub profile setup 
-Login to git hub click create repository, give the name and description then click on create repository.
-There mentioned create a new repository on the command line, already we written all the code now continue from git remote add origin https://github.com/yashu788/my-tools.git.
-Mention this command in the git 
+A Git repository contains:
+- Working directory: files currently visible and editable
+- Staging area (index): changes selected for the next commit
+- Repository: committed snapshots stored in .git
+- Remote repository: a copy hosted on a service such as GitHub
 
-How can we pull or clone code from another GitHub account?
+2. Initial Setup
+---------------
+git --version
 
-Go to that repository and click Code. Three options will appear in the dropdown: HTTPS, SSH, and GitHub CLI. Select any one of them and copy the URL or command. To access another account's repository, it must either be public, or you must have permission to access it if it is private. Next, type the git clone command in your terminal, paste the URL, and press Enter to proceed.
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --list
 
+Use --local instead of --global to configure identity for only the current
+repository:
 
+git config --local user.name "Project Name"
+git config --local user.email "project@example.com"
 
-1. What is Git Clone?
-Suppose your friend has a GitHub repository called aws-learning.
-Repository URL:
-https://github.com/friend/aws-learning.git
-If it is public, anyone can clone it. If it is private, you need appropriate access.
-When you execute:
-git clone https://github.com/friend/aws-learning.git
-What happens?
-1.	A copy of your friend's repository is downloaded to your local machine.
-2.	You can open the files.
-3.	You can modify the files.
-4.	You can commit your changes locally.
-5.	You cannot push directly to your friend's repository unless you have write permission.
-So we need to do pull request to get access from them
-These are results for i have one doubt we cloned my friend github repository using the git clone then now we did changes like modified deleted all those now if i want to push this to my friend is it possible.
-•	Direct push (needs write access): Your friend adds you as a collaborator on their repo. Once you accept the invite, you can run git push directly to their repo (to a new branch or main).
-•	Pull request via a fork (no write access needed): You fork your friend's repo to your GitHub account, push your changes to your fork, and open a pull request (PR) back to your friend's repo. Your friend reviews it and chooses to merge (accept) or close (reject) it.
-•	Branch protection note: Even if you have write access as a collaborator, if your friend turned on branch protection rules for main, you still push to a separate branch and open a PR for them to approve and merge.
+Credential examples may differ by operating system and authentication method.
+GitHub recommends HTTPS with a personal access token or SSH instead of using a
+password in the terminal.
 
-2. What is Git Fork?
-Fork means creating your own copy of someone else's GitHub repository directly inside your GitHub account.
-Let's take the same example.
-Your friend has:
-github.com/friend/aws-learning
-You visit that repository and click the Fork button.
-GitHub creates:
-github.com/yourusername/aws-learning
-Now you have your own independent repository on GitHub.
-Then clone this to your git.
-You can:
-Modify the files.
-Add new files.
-Delete files.
-Commit changes.
-Push changes to your own fork.
-You don't need write permission to your friend's original repository to push to your fork, provided the original repository permits forking.
-Now if we want to share with original owner then need to click on contribute option in the git hub and click on the open git pull request. 
-Then the owner gets the notification and he can able to see what updates the pull requester did and he can do 3 things comment, approve and request changes.
-When the owner is merging the pull requests it is having 3 merges they are 
-•	Merge commit keeps every original commit from your branch and adds a merge commit tying it to main (non-linear history).
-•	Squash and merge combines all commits from the MR/PR into a single commit on main (linear history, no individual branch commits on main).
-•	Rebase and merge replays each commit one by one on top of main with new commit IDs/SHAs and no merge commit (linear history)
+Generate and use an SSH key:
 
- 
+ssh-keygen -t ed25519 -C "you@example.com"
+cat ~/.ssh/id_ed25519.pub
 
-How to handle all these operations in the Visual Studio Code
-Create one file inside the main folder add some content to it.
-Then the file is showing as U means untracked files
-Then click on the source control and click on the plus mark it will git add .  -- staged
-Now we need to commit these by giving some message on the top message option is there give message and click on commit 
-In the below it will show as push if you click that it will updated in our own repository.
-If we do modify anything then it will as M in the source and it will show undo option also it will discard the changes.
-Merge rebase
- 
-For example we are doing some changes in the feature branch on the same time main branch also updating, in one time the main branch is ahead of our feature branch then if we commit then we will not able to merge to new updated main branch, so in that case if we merge with rebase then then it will merge with the newly updated main branch. 
-Rebase give the straight line and the merge gives the branches
-STASH
- 
+Add the public key to GitHub under Settings -> SSH and GPG keys. Never add the
+private key (id_ed25519) to GitHub or source control.
 
-SCENERIO – Working in production and we are in some mid changes that time if any one called or we need to different work then use the stash and push or do pull it later we can proceed with this by doing git stash pop for bring it back and removes it form the stash and git stash apply for bring it back and keeps a copy in the stash
+Test an SSH connection:
 
-REVERT AND RESET
-Both git reset and git revert undo commits, but git reset rewrites history by moving your branch pointer backward, while git revert keeps history intact by creating a brand-new commit that undoes an earlier one.
+ssh -T git@github.com
 
-Cherry-pick git cherry-pick copies one (or a few) specific commits from another branch and applies them onto your current branch as new commits—without merging or rebasing the whole branch.
+3. Creating a Repository
+------------------------
+mkdir my-project
+cd my-project
+git init
+git status
+
+Alternatively, create a repository with a README on GitHub and clone it:
+
+git clone https://github.com/OWNER/REPOSITORY.git
+
+Every repository has a .git directory that stores Git metadata. Do not edit
+files inside .git directly.
+
+4. Basic Working Workflow
+-------------------------
+Create or modify files, then view changes:
+
+git status
+git diff                 # unstaged changes
+git diff --staged        # staged changes
+
+Stage changes:
+
+git add calculator.py
+git add .                # stage all supported changes in the current tree
+git add -A               # stage changes including renames and deletions
+
+Review staged changes:
+
+git diff --cached
+
+Commit the staged snapshot:
+
+git commit -m "Add calculator function"
+
+git log
+git log --oneline --graph --decorate --all
+
+A commit is identified by a SHA hash. Commit messages should explain why or
+what changed. Keep each commit small and focused.
+
+Typical commit workflow:
+
+1. Edit files.
+2. Review with git diff and git status.
+3. Stage with git add.
+4. Review staged changes with git diff --cached.
+5. Commit with git commit -m "Clear message".
+
+5. File States
+--------------
+Untracked: Git sees a file but does not track it.
+Modified: A tracked file has changed since the last commit.
+Staged: The change is in the index and ready for the next commit.
+Committed: The staged snapshot is stored in repository history.
+
+6. Undoing Uncommitted Changes
+------------------------------
+Restore a tracked file to the latest committed or staged version:
+
+git restore calculator.py
+
+Restore a file from a specific commit:
+
+git restore --source=HEAD~1 calculator.py
+
+Remove a file from staging while keeping the working copy:
+
+git restore --staged calculator.py
+
+Unstage everything but keep changes:
+
+git restore --staged .
+
+Remove a tracked file:
+
+git rm old-file.txt
+
+This is not used for ordinary deletions? git rm stages the deletion.
+
+git rm --cached secret.txt
+
+This keeps secret.txt on disk but removes it from Git tracking. Add secret.txt
+to .gitignore to prevent it from being staged again.
+
+7. Ignoring Files
+-----------------
+Create a .gitignore file at the repository root:
+
+node_modules/
+__pycache__/
+*.log
+.env
+.DS_Store
+
+Use git check-ignore -v FILE to discover why a file is ignored.
+A file that was already tracked will not stop being tracked only because it is
+added to .gitignore. Remove it with git rm --cached FILE first.
+
+8. Branches
+-----------
+A branch is a movable pointer to a commit. The default branch is commonly named
+main, although older repositories may use master.
+
+List branches:
+
+git branch
+git branch --all
+
+git status
+
+git branch feature-login
+git switch feature-login
+
+Create and switch in one command:
+
+git switch -c feature-login
+
+Older Git versions use:
+
+git checkout -b feature-login
+
+git switch main
+
+Rename the current branch:
+
+git branch -m main
+
+Delete a merged local branch:
+
+git branch -d feature-login
+
+Force delete an unmerged local branch:
+
+git branch -D feature-login
+
+Branch names should be short and descriptive, such as:
+- feature/login-page
+- fix/payment-validation
+- docs/git-guide
+
+9. Remote Repositories
+----------------------
+A remote is a named URL for another copy of the repository.
+
+Add a remote:
+
+git remote add origin https://github.com/OWNER/REPOSITORY.git
+
+git remote -v
+git remote set-url origin NEW_URL
+
+A typical remote name is origin. It can be renamed or additional remotes can be
+added. origin is only a convention, not a special Git feature.
+
+Push the current branch and set upstream tracking:
+
+git push -u origin main
+
+git push
+
+git push -u origin feature-login
+
+Fetch remote updates without changing local branches:
+
+git fetch origin
+
+Pull updates and integrate them into the current branch:
+
+git pull origin main
+
+git pull --rebase origin main
+
+fetch downloads remote information. pull is fetch plus merge or rebase.
+
+Delete a remote branch:
+
+git push origin --delete feature-login
+
+10. Cloning and Forking
+-----------------------
+Clone downloads a repository and sets its hosted location as origin:
+
+git clone https://github.com/OWNER/REPOSITORY.git
+git clone git@github.com:OWNER/REPOSITORY.git
+
+Public repositories can usually be cloned without write access. Private
+repositories require appropriate account access.
+
+A fork is a GitHub-side copy owned by your account or organization. It is
+commonly used for open-source contributions and by users who do not have write
+permission to the original repository.
+
+Typical fork workflow:
+
+1. Fork the original repository on GitHub.
+2. Clone your fork.
+3. Add the original repository as upstream.
+4. Create a feature branch.
+5. Commit and push to your fork.
+6. Open a pull request from your fork or branch to the original repository.
+
+git remote add upstream https://github.com/OWNER/ORIGINAL.git
+git remote -v
+git fetch upstream
+git switch main
+git merge upstream/main
+
+git push origin main
+
+Do not push secrets or generated files to a repository.
+
+11. Merging
+-----------
+Merge another branch into the current branch:
+
+git switch main
+git merge feature-login
+
+A fast-forward merge occurs when the target branch has no newer commit and the
+feature branch can simply move the pointer forward. A merge commit is created
+when branches have diverged.
+
+Abort a merge in progress:
+
+git merge --abort
+
+12. Rebase
+----------
+Rebase moves or replays commits from the current branch onto another base:
+
+git switch feature-login
+git fetch origin
+git rebase origin/main
+
+Rebase creates new commit IDs and produces a linear history. It is useful for
+updating a feature branch, but it rewrites commits and should not be performed
+on commits already shared with other developers unless the team agrees.
+
+During rebase:
+
+- resolve conflicts
+- git add FILE
+- git rebase --continue
+- git rebase --abort
+- git rebase --skip
+
+Do not rebase main while it is already shared, and never rewrite published
+history simply to avoid a merge commit.
+
+Merge keeps a record of parallel development. Rebase makes the current branch
+look as though work began from the latest base.
+
+13. Merge Conflicts
+-------------------
+A conflict happens when Git cannot automatically decide how to combine changes
+at the same location.
+
+Git adds conflict markers:
+
+<<<<<<< HEAD
+Current branch content
+=======
+Incoming branch content
+>>>>>>>> branch-name
+
+Resolve the file by choosing or combining the required content, then remove
+all conflict markers. Then run:
+
+git add FILE
+git status
+git commit                 # for a merge
+git rebase --continue      # for a rebase
+
+Helpful conflict tools:
+
+git diff
+git diff --name-only --diff-filter=U
+git mergetool
+
+git merge --abort
+
+is used to cancel a merge before it is committed.
+
+14. Stashing
+------------
+Stash saves uncommitted working and staged changes when they must be set aside:
+
+git stash
+git stash push -m "Work in progress for login"
+
+List stashes:
+
+git stash list
+
+Pop applies the latest stash and deletes it:
+
+git stash pop
+
+Apply keeps a copy in the stash list:
+
+git stash apply
+
+git stash apply stash@{1}
+
+git stash drop stash@{0}
+git stash clear
+git stash show -p
+
+Use stash only for temporary work. Commit work for a long-lived branch instead
+when possible.
+
+Stashing does not always include untracked or ignored files:
+
+git stash -u              # include untracked files
+git stash -a              # include ignored and untracked files
+
+15. Reset
+---------
+git reset moves the current branch pointer and can affect the staging area or
+working directory.
+
+soft: move HEAD, keep changes staged:
+
+git reset --soft HEAD~1
+
+mixed (default): move HEAD, keep changes in the working directory:
+
+git reset HEAD~1
+git reset --mixed HEAD~1
+
+hard: move HEAD and discard working tree and staged changes:
+
+git reset --hard HEAD~1
+
+Do not use reset --hard when you need to preserve work. Recovering discarded
+commits may be possible through reflog, but it is not guaranteed.
+
+Reset rewrites local branch history. Avoid reset on commits already pushed and
+shared unless all collaborators are prepared for the history change.
+
+16. Revert
+----------
+Revert creates a new commit that reverses an earlier commit while preserving
+history:
+
+git revert COMMIT_SHA
+git revert HEAD
+
+git revert --no-edit COMMIT_SHA
+
+git revert --abort
+
+Revert is generally safer for a public or shared branch because it does not
+rewrite existing commits.
+
+17. Reflog
+----------
+Reflog records when branch and HEAD pointers move locally:
+
+git reflog
+git reflog show main
+
+A commit that appears lost after reset or branch deletion may still be recoverable:
+
+git switch -c recovery BRANCH_OR_SHA
+
+Reflog is local and should be used as an emergency recovery tool, not a backup
+strategy.
+
+18. Cherry-Pick
+---------------
+Cherry-pick applies selected commit changes onto the current branch as new
+commits:
+
+git switch main
+git cherry-pick COMMIT_SHA
+git cherry-pick SHA1 SHA2
+
+git cherry-pick --continue
+git cherry-pick --abort
+
+Cherry-pick is useful for selecting specific fixes. It may duplicate commits
+later if the same commit is merged through another branch.
+
+19. Tags and Releases
+---------------------
+Tags mark important commits, commonly for releases:
+
+git tag
+git tag v1.0.0
+git tag -a v1.0.0 -m "Version 1.0.0"
+git show v1.0.0
+git push origin v1.0.0
+git push origin --tags
+
+git tag -d v1.0.0
+git push origin --delete v1.0.0
+
+A lightweight tag points directly to a commit. An annotated tag contains tag
+metadata and is better for release versions.
+
+20. Pull Requests on GitHub
+---------------------------
+A pull request (PR) proposes that one branch be merged into another branch.
+A pull request normally includes:
+- title and description
+- source branch
+- target branch
+- changed files and diff
+- comments and review results
+- required checks and merge status
+
+GitHub merge options:
+
+Merge commit:
+- Keeps branch commit history and creates a merge commit.
+- Best when the feature branch history and merge point are important.
+
+Squash and merge:
+- Combines all PR commits into one commit on the target branch.
+- Useful for a clean target history, but individual PR commits are not retained
+  on the target branch.
+
+Rebase and merge:
+- Replays PR commits onto the target branch.
+- Creates a linear history and gives commits new SHAs.
+- No merge commit is created.
+
+Repository maintainers can use branch protection to require reviews, passing
+checks, an up-to-date branch, signed commits, or a linear history.
+
+Collaborators with write access can push to allowed branches and open PRs.
+Users without write access normally work from a fork and submit a PR.
+
+21. GitHub Issues and Discussions
+---------------------------------
+Issues track bugs, tasks, and feature requests.
+Discussions support community questions and open-ended conversations.
+
+Pull request description can link issues, for example:
+
+Fixes #123
+Closes #123
+Related to #123
+
+Linking keywords can close issues automatically when the PR is merged, depending
+on repository settings.
+
+22. Visual Studio Code Workflow
+-------------------------------
+VS Code Source Control supports staging and committing, but it is useful to
+understand the underlying Git operations:
+
+- U: untracked file
+- M: modified file
+- A: added file
+- D: deleted file
+- +: stage the file
+- Commit message box: create a commit
+- ...: access reset, stash, branch, and repository operations
+- Sync Changes: push and/or pull depending on repository state
+
+VS Code will show merge conflicts in a file with options such as:
+- Accept Current Change
+- Accept Incoming Change
+- Accept Both Changes
+- Compare Changes
+
+After resolving conflicts, stage and commit or continue rebase.
+
+23. Authentication and Security
+-------------------------------
+Do not commit passwords, API keys, access tokens, private certificates, or
+personal data.
+
+If a secret is committed:
+1. Revoke or rotate the secret immediately.
+2. Remove it from the repository and history with a history-rewrite tool if needed.
+3. Add the secret type or file to .gitignore or use environment variables.
+
+Removing a secret from history does not make it safe. Assume an exposed secret
+is compromised and rotate it.
+
+Use .env files for local configuration and provide a safe .env.example template:
+
+DATABASE_HOST=localhost
+DATABASE_USER=example
+DATABASE_PASSWORD=replace-me
+
+24. README and Repository Basics
+-------------------------------
+A README.md typically explains:
+- what the project does
+- installation steps
+- usage examples
+- configuration
+- testing instructions
+- contribution process
+- license
+
+A .gitignore controls accidental tracking.
+A LICENSE explains how others may use the project.
+CONTRIBUTING.md documents contribution expectations.
+
+25. Common Command Reference
+----------------------------
+git init                         Initialize a repository
+git clone URL                    Download a repository
+git status                       Inspect current state
+git add FILE                     Stage a file
+git add .                        Stage current directory changes
+git diff                         Show unstaged changes
+git diff --staged                Show staged changes
+git commit -m "message"          Create a commit
+git log --oneline --graph        View history compactly
+git branch                       List local branches
+git switch -c BRANCH             Create and switch branch
+git switch BRANCH                Switch branch
+git merge BRANCH                 Merge branch into current branch
+git fetch origin                 Download remote updates
+git pull                        Fetch and integrate remote changes
+git push                        Upload current branch
+git push -u origin BRANCH        Push and set upstream
+git stash                        Temporarily save local changes
+git stash pop                    Apply and remove latest stash
+git revert SHA                   Undo commit using a new commit
+git reset --hard HEAD~1          Move back and discard changes
+git cherry-pick SHA              Apply selected commit
+git remote -v                    Show configured remotes
+git reflog                       View local pointer history
+
+26. Recommended Team Workflow
+-----------------------------
+1. Sync the main branch.
+2. Create a descriptive feature branch.
+3. Make small commits with clear messages.
+4. Push the branch to GitHub.
+5. Open a pull request.
+6. Request review and fix requested changes.
+7. Wait for required checks and approval.
+8. Merge using the repository's agreed merge method.
+9. Delete the feature branch.
+10. Update local main and remove stale local branches.
+
+Example:
+
+git switch main
+git pull --ff-only origin main
+git switch -c feature/report-export
+git add report-export.py
+git commit -m "Add report export command"
+git push -u origin feature/report-export
+
+Do not commit directly to main when team branch protection or review is required.
+
+27. Quick Troubleshooting
+-------------------------
+Changes are not appearing on GitHub:
+- Run git status.
+- Confirm commits with git log.
+- Confirm the remote with git remote -v.
+- Push the current branch with git push -u origin BRANCH.
+
+Wrong remote repository:
+
+git remote set-url origin CORRECT_URL
+
+Cannot pull because local changes conflict:
+- Commit the changes, or
+- stash the changes, or
+- restore the changes if they are safe to discard.
+
+No permission to push:
+- Verify repository access.
+- Use a fork and pull request, or
+- Ask the owner to add you as a collaborator.
+
+Merge conflict:
+- Open conflicted files.
+- Resolve all markers.
+- git add FILE.
+- Commit merge or continue rebase.
+
+Undo a shared commit:
+- Prefer git revert rather than reset.
+
+Branch protection blocks a push to main:
+- Create a branch and open a pull request instead.
+
+28. Reset vs Revert vs Restore
+------------------------------
+restore: changes the working tree or staging area; usually not repository history
+reset: moves branch history and can change staged/worktree state
+revert: creates a new commit that reverses an earlier commit
+cherry-pick: copies selected commit changes as new commits
+rebase: replays a branch's commits onto another base
+merge: combines branch histories and can create a merge commit
