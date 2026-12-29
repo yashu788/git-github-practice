@@ -1,1 +1,119 @@
-print ("Hello world")
+GIT AND GITHUB
+
+Distributed version control system
+So many peoples working on one file means it is different versions, we can undo whenever we want. In this technology multiple peoples can work on the same file and save whenever they want.
+Linux torwalds introduced the git
+Git – technology which runs locally
+To store git results, source code and repository in cloud we use git – 
+Github, gitlab, bitbucket and azure devops will run using git only 
+git config --global user.name "yashvanth"  -- used to add the user name
+git config --global user.email "email"
+
+
+working folder git add staging area git commit commits
+creating one folder in Desktop – mkdir mytools
+then initialize for tracking purpose with the command git init 
+if we do ls –la one .git folder created
+now it is git repository
+create one file now touch calculator.py
+git status – calculator.py in red color 
+calculator.py
+git add . – now the file moved to staging area
+git status – calculator.py in green color 
+calculator.py
+git commit –m “calculator added” – committing the file 
+git log – to see what happened
+modify the old file add one more file then old file in modified state and new file in untracked phase in red color
+add now git add . both came to staged area
+if we don’t want them in staging area then do 
+git restore –staged 
+now they came back to untracked and modified red stage 
+git diff used to check the difference between any 2 stages
+Branching and Merging
+To create new branch 
+Git branch new1 whatever the main branch having the files everything moved to new1 now
+To go for the branch we need to type git checkout new1
+Git checkout –b new2 creating the branch and move to branch 2 
+Now new1 having one more file than master and new2 also now we need to merge master to new1 and new2 for that first we need to go for master branch then
+Git merge new1 
+Git switch –c new3  -- command to create new branch and switch to new branch
+Scenario to understand the merge conflict 
+Developer 1 and developer 2 having same files and developer 1 and developer 2 changing the same files and adding to staging area and committing the files at same time, during merging the both folder conflict will occur due to same file updated in 2 sides and git confuse to pick which content I need to save like that so that time we need to remove the extra spaces and save the file. Where we saved the file there the new updated file will save.
+
+Git is the technology and by using that technology github, bitbucket gitlab was created with additional features.
+Git hub profile setup 
+Login to git hub click create repository, give the name and description then click on create repository.
+There mentioned create a new repository on the command line, already we written all the code now continue from git remote add origin https://github.com/yashu788/my-tools.git.
+Mention this command in the git 
+
+How can we pull or clone code from another GitHub account?
+
+Go to that repository and click Code. Three options will appear in the dropdown: HTTPS, SSH, and GitHub CLI. Select any one of them and copy the URL or command. To access another account's repository, it must either be public, or you must have permission to access it if it is private. Next, type the git clone command in your terminal, paste the URL, and press Enter to proceed.
+
+
+
+1. What is Git Clone?
+Suppose your friend has a GitHub repository called aws-learning.
+Repository URL:
+https://github.com/friend/aws-learning.git
+If it is public, anyone can clone it. If it is private, you need appropriate access.
+When you execute:
+git clone https://github.com/friend/aws-learning.git
+What happens?
+1.	A copy of your friend's repository is downloaded to your local machine.
+2.	You can open the files.
+3.	You can modify the files.
+4.	You can commit your changes locally.
+5.	You cannot push directly to your friend's repository unless you have write permission.
+So we need to do pull request to get access from them
+These are results for i have one doubt we cloned my friend github repository using the git clone then now we did changes like modified deleted all those now if i want to push this to my friend is it possible.
+•	Direct push (needs write access): Your friend adds you as a collaborator on their repo. Once you accept the invite, you can run git push directly to their repo (to a new branch or main).
+•	Pull request via a fork (no write access needed): You fork your friend's repo to your GitHub account, push your changes to your fork, and open a pull request (PR) back to your friend's repo. Your friend reviews it and chooses to merge (accept) or close (reject) it.
+•	Branch protection note: Even if you have write access as a collaborator, if your friend turned on branch protection rules for main, you still push to a separate branch and open a PR for them to approve and merge.
+
+2. What is Git Fork?
+Fork means creating your own copy of someone else's GitHub repository directly inside your GitHub account.
+Let's take the same example.
+Your friend has:
+github.com/friend/aws-learning
+You visit that repository and click the Fork button.
+GitHub creates:
+github.com/yourusername/aws-learning
+Now you have your own independent repository on GitHub.
+Then clone this to your git.
+You can:
+Modify the files.
+Add new files.
+Delete files.
+Commit changes.
+Push changes to your own fork.
+You don't need write permission to your friend's original repository to push to your fork, provided the original repository permits forking.
+Now if we want to share with original owner then need to click on contribute option in the git hub and click on the open git pull request. 
+Then the owner gets the notification and he can able to see what updates the pull requester did and he can do 3 things comment, approve and request changes.
+When the owner is merging the pull requests it is having 3 merges they are 
+•	Merge commit keeps every original commit from your branch and adds a merge commit tying it to main (non-linear history).
+•	Squash and merge combines all commits from the MR/PR into a single commit on main (linear history, no individual branch commits on main).
+•	Rebase and merge replays each commit one by one on top of main with new commit IDs/SHAs and no merge commit (linear history)
+
+ 
+
+How to handle all these operations in the Visual Studio Code
+Create one file inside the main folder add some content to it.
+Then the file is showing as U means untracked files
+Then click on the source control and click on the plus mark it will git add .  -- staged
+Now we need to commit these by giving some message on the top message option is there give message and click on commit 
+In the below it will show as push if you click that it will updated in our own repository.
+If we do modify anything then it will as M in the source and it will show undo option also it will discard the changes.
+Merge rebase
+ 
+For example we are doing some changes in the feature branch on the same time main branch also updating, in one time the main branch is ahead of our feature branch then if we commit then we will not able to merge to new updated main branch, so in that case if we merge with rebase then then it will merge with the newly updated main branch. 
+Rebase give the straight line and the merge gives the branches
+STASH
+ 
+
+SCENERIO – Working in production and we are in some mid changes that time if any one called or we need to different work then use the stash and push or do pull it later we can proceed with this by doing git stash pop for bring it back and removes it form the stash and git stash apply for bring it back and keeps a copy in the stash
+
+REVERT AND RESET
+Both git reset and git revert undo commits, but git reset rewrites history by moving your branch pointer backward, while git revert keeps history intact by creating a brand-new commit that undoes an earlier one.
+
+Cherry-pick git cherry-pick copies one (or a few) specific commits from another branch and applies them onto your current branch as new commits—without merging or rebasing the whole branch.
